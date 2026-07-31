@@ -92,7 +92,12 @@ func server(opts *Options, store map[string][]byte) *http.Server {
 
 	mux.HandleFunc("POST /", func(w http.ResponseWriter, req *http.Request) {
 		slog.InfoContext(req.Context(), "POST", "path", req.URL.Path)
-		defer req.Body.Close()
+		defer func(req *http.Request) {
+			err := req.Body.Close()
+			if err != nil {
+				slog.ErrorContext(req.Context(), "cannot close request", "error", err)
+			}
+		}(req)
 
 		var err error
 		store[req.URL.Path], err = io.ReadAll(req.Body)

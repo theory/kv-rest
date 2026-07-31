@@ -37,11 +37,8 @@ cover: $(shell find . -name \*.go)
 	@$(GO) tool cover -html=cover.out
 
 .PHONY: lint # Lint the project
-lint: .golangci.yaml openapi.json
+lint: .golangci.yaml
 	@pre-commit run --show-diff-on-failure --color=always --all-files
-
-lint-openapi: openapi.json
-	@vacuum lint -d -r vacuum-ruleset.yaml --no-clip -n info $<
 
 .PHONY: clean # Remove generated files
 clean:
@@ -85,7 +82,7 @@ version-env:
 # Utilities.
 .PHONY: brew-lint-depends # Install linting tools from Homebrew
 brew-lint-depends:
-	brew install golangci-lint vacuum
+	brew install golangci-lint
 
 .PHONY: debian-lint-depends # Install linting tools on Debian
 debian-lint-depends:
