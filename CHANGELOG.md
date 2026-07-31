@@ -7,11 +7,15 @@ All notable changes to this project will be documented in this file. It uses the
   [Semantic Versioning]: https://semver.org/spec/v2.0.0.html
     "Semantic Versioning 2.0.0"
 
-## [v0.1.0] — Unreleased
+## [v0.1.0] — 2026-06-30
 
 ### ⚡ Improvements
 
 *   First release, everything is new!
+*   Run a very silly key value REST API
+*   Stores everything in memory
+*   Request path is the key
+*   `POST`, `PUT`, `GET`, `DELETE`
 
 ### 🏗️ Build Setup
 
