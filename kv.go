@@ -90,8 +90,8 @@ func server(opts *Options, store map[string][]byte) *http.Server {
 		}
 	})
 
-	mux.HandleFunc("POST /", func(w http.ResponseWriter, req *http.Request) {
-		slog.InfoContext(req.Context(), "POST", "path", req.URL.Path)
+	setter := func(w http.ResponseWriter, req *http.Request) {
+		slog.InfoContext(req.Context(), req.Method, "path", req.URL.Path)
 		defer func(req *http.Request) {
 			err := req.Body.Close()
 			if err != nil {
@@ -108,6 +108,20 @@ func server(opts *Options, store map[string][]byte) *http.Server {
 		}
 
 		respond(w, req, http.StatusCreated, nil)
+	}
+
+	mux.HandleFunc("POST /", setter)
+	mux.HandleFunc("PUT /", setter)
+
+	mux.HandleFunc("DELETE /", func(w http.ResponseWriter, req *http.Request) {
+		slog.InfoContext(req.Context(), "DELETE", "path", req.URL.Path)
+		_, ok := store[req.URL.Path]
+		if ok {
+			delete(store, req.URL.Path)
+			respond(w, req, http.StatusOK, nil)
+		} else {
+			respond(w, req, http.StatusNotFound, nil)
+		}
 	})
 
 	const (

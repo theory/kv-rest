@@ -67,7 +67,7 @@ Or in Docker:
 docker run -d -p 8001:80 --name kv-rest ghcr.io/theory/kv-rest
 ```
 
-To create a value at some path, simply `POST` data to it:
+To create a value at some path, simply `POST` or `PUT` data to it:
 
 ```sh
 curl -d "my data" https://localhost:8001/foo/bar
@@ -77,6 +77,12 @@ curl -d "my data" https://localhost:8001/foo/bar
 
 ```sh
 curl https://localhost:8001/foo/bar
+```
+
+`DELETE` the path to delete the value:
+
+```sh
+curl -X DELETE https://localhost:8001/foo/bar
 ```
 
 ## Configuration
