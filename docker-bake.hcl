@@ -20,7 +20,7 @@ app = "kv-rest"
 authors = "David E. Wheeler"
 url = "https://github.com/theory/${app}"
 base = "gcr.io/distroless/static-debian13"
-desc = "Brain dead key value REST service"
+desc = "Brain-dead key value REST service"
 
 target "default" {
   platforms = ["linux/amd64", "linux/arm64", "linux/ppc64le", "linux/arm", "linux/s390x"]

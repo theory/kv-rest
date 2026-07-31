@@ -55,14 +55,14 @@ release: _build/artifacts/kv-rest-$(VERSION)-$(PLATFORM).tar.gz
 endif
 
 # Build a release zip file for Windows.
-_build/artifacts/kv-rest-$(VERSION)-windows-$(GOARCH).zip: README.md LICENSE.md CHANGELOG.md openapi.json _build/windows-$(GOARCH)/kv-rest
+_build/artifacts/kv-rest-$(VERSION)-windows-$(GOARCH).zip: README.md LICENSE.md CHANGELOG.md _build/windows-$(GOARCH)/kv-rest
 	@mkdir -p "_build/artifacts/kv-rest-$(VERSION)-windows-$(GOARCH)"
 	cp $^ "_build/artifacts/kv-rest-$(VERSION)-windows-$(GOARCH)"
 	cd _build/artifacts && 7z a "kv-rest-$(VERSION)-windows-$(GOARCH).zip" "kv-rest-$(VERSION)-windows-$(GOARCH)"
 	rm -R "_build/artifacts/kv-rest-$(VERSION)-windows-$(GOARCH)"
 
 # Build a .tar.gz file for the specified platform.
-_build/artifacts/kv-rest-$(VERSION)-$(PLATFORM).tar.gz: README.md LICENSE.md CHANGELOG.md openapi.json _build/$(PLATFORM)/kv-rest
+_build/artifacts/kv-rest-$(VERSION)-$(PLATFORM).tar.gz: README.md LICENSE.md CHANGELOG.md _build/$(PLATFORM)/kv-rest
 	@mkdir -p "_build/artifacts/kv-rest-$(VERSION)-$(PLATFORM)"
 	cp $^ "_build/artifacts/kv-rest-$(VERSION)-$(PLATFORM)"
 	cd _build/artifacts && tar zcvf "kv-rest-$(VERSION)-$(PLATFORM).tar.gz" "kv-rest-$(VERSION)-$(PLATFORM)"
