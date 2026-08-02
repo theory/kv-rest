@@ -45,17 +45,17 @@ jobs:
           curl -Lo go.tgz https://go.dev/dl/go$(grep ^go go.mod | awk '{print $2}').${{ matrix.os.name }}-${{ matrix.os.arch }}.tar.gz
           tar zxf go.tgz
           rm go.tgz
-      - name: Run Tests
+      - name: Start ${{ matrix.os.name }}/${{ matrix.os.arch }}
         uses: cross-platform-actions/action@v1.3.0
-        env:
-          GOTOOLCHAIN: local
         with:
           operating_system: ${{ matrix.os.name }}
           architecture: ${{ matrix.os.arch == 'amd64' && 'x86-64' || matrix.os.arch }}
           version: ${{ matrix.os.version }}
-          run: |
-            mv go /tmp
-            /tmp/go/bin/go test ./...
+      - name: Run Tests
+        env:
+          GOTOOLCHAIN: local
+        shell: cpa.sh {0}
+        run: mv go /tmp && /tmp/go/bin/go test ./...
 
   lint:
     name: 🔎 Lint Code
