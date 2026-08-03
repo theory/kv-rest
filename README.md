@@ -23,7 +23,7 @@ causes it to print the version information and exit:
 
 ```console
 kv-rest --version
-kv-rest version v0.1.0 (0903349)
+kv-rest version v0.1.1 (0903349)
 ```
 
 ## Installation
