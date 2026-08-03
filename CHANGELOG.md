@@ -9,6 +9,10 @@ All notable changes to this project will be documented in this file. It uses the
 
 ## [v0.1.1] — Unreleased
 
+### ⚡ Improvements
+
+*   Raised server timeouts which were too tight for CI environments.
+
 ### 🏗️ Build Setup
 
 *   Added DragonflyBSD to test matrix.

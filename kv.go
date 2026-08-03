@@ -125,10 +125,10 @@ func server(opts *Options, store map[string][]byte) *http.Server {
 	})
 
 	const (
-		readHeaderTimeout = 100 * time.Millisecond
-		readTimeout       = 5 * time.Second
-		writeTimeout      = 10 * time.Second
-		idleTimeout       = 10 * time.Second
+		readHeaderTimeout = 10 * time.Second
+		readTimeout       = 60 * time.Second
+		writeTimeout      = 60 * time.Second
+		idleTimeout       = 60 * time.Second
 	)
 
 	return &http.Server{
